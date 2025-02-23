@@ -10,17 +10,11 @@ pub mod englrush {
     pub fn create_topic(ctx: Context<CreateTopic>, id: u64, name: String) -> Result<()> {
         let topic = &mut ctx.accounts.topic;
 
-        // topic.set_inner(Topic {
-        //     id,
-        //     name,
-        //     owner: ctx.accounts.owner.key(),
-        //     word_count: 0,
-        // });
-
-        topic.id = id;
-        topic.name = name;
-        // topic.owner = ctx.accounts.owner.key();
-        topic.word_count = 0;
+        topic.set_inner(Topic {
+            id,
+            name,
+            word_count: 0,
+        });
 
         Ok(())
     }
