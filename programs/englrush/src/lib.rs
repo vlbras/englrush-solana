@@ -13,6 +13,7 @@ pub mod englrush {
         topic.set_inner(Topic {
             id,
             name,
+            owner: ctx.accounts.owner.key(),
             word_count: 0,
         });
 
@@ -40,7 +41,8 @@ pub struct Topic {
     #[max_len(32)]
     pub name: String,
 
-    // pub owner: Pubkey,
+    pub owner: Pubkey,
+    
     pub word_count: u16,
 }
 

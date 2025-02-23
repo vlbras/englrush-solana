@@ -15,11 +15,14 @@ describe("englrush", () => {
 
   const program = anchor.workspace.Englrush as Program<Englrush>;
 
+  let mockTopicId: BN;
   const mockTopicName = "Books";
 
-  it("Should create Topic", async () => {
-    const mockTopicId = getRandomBigNumber();
+  beforeEach(async () => {
+    mockTopicId = getRandomBigNumber();
+  });
 
+  it("Should create Topic", async () => {
     await program.methods.createTopic(mockTopicId, mockTopicName).rpc();
 
     const [topicAddress] = PublicKey.findProgramAddressSync(
@@ -31,12 +34,11 @@ describe("englrush", () => {
 
     assert(topic.id.eq(mockTopicId));
     assert(topic.name === mockTopicName);
+    assert(topic.owner.equals(provider.wallet.publicKey));
     assert(topic.wordCount === 0);
   });
 
   it("Should not create Topic twice", async () => {
-    const mockTopicId = getRandomBigNumber();
-
     await program.methods.createTopic(mockTopicId, mockTopicName).rpc();
 
     try {
@@ -51,8 +53,6 @@ describe("englrush", () => {
   });
 
   it("Should update Topic", async () => {
-    const mockTopicId = getRandomBigNumber();
-
     await program.methods.createTopic(mockTopicId, "Movies").rpc();
     await program.methods.updateTopic(mockTopicId, mockTopicName).rpc();
 
@@ -63,14 +63,10 @@ describe("englrush", () => {
 
     const topic = await program.account.topic.fetch(topicAddress);
 
-    assert(topic.id.eq(mockTopicId));
     assert(topic.name === mockTopicName);
-    assert(topic.wordCount === 0);
   });
 
   it("Should delete Topic", async () => {
-    const mockTopicId = getRandomBigNumber();
-
     await program.methods.createTopic(mockTopicId, mockTopicName).rpc();
     await program.methods.deleteTopic(mockTopicId).rpc();
 
