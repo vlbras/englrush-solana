@@ -70,6 +70,7 @@ pub struct UpdateTopic<'info> {
     #[account(
         mut,
         seeds = [b"topic", id.to_le_bytes().as_ref()],
+        has_one = owner,
         realloc = 8 + Topic::INIT_SPACE,
         realloc::payer = owner,
         realloc::zero =  true,
